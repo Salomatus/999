@@ -1,4 +1,5 @@
 import os
+import sys
 from pathlib import Path
 from dotenv import load_dotenv
 
@@ -113,3 +114,11 @@ EMAIL_USE_SSL = True
 
 SERVER_EMAIL = "vovansalo@yandex.ru"
 DEFAULT_FROM_EMAIL = "vovansalo@yandex.ru"
+
+if 'test' in  sys.argv:
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': BASE_DIR / 'test.db.sqlite3',
+        }
+    }
